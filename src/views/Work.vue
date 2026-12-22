@@ -1,8 +1,49 @@
 <template>
   <div class="about py-14 mx-10 md:mx-36 lg:mx-80">
-    <div class="content leading-8 mx-10">
-     <h1 class="text-xl">Coming soon</h1>
+    <!-- Loom walkthrough slot: paste a Loom embed URL into loomUrl to show it here -->
+    <div v-if="loomUrl" class="content leading-8 mx-10 mb-14">
+      <div class="relative" style="padding-bottom: 56.25%; height: 0">
+        <iframe
+          :src="loomUrl"
+          frameborder="0"
+          webkitallowfullscreen
+          mozallowfullscreen
+          allowfullscreen
+          class="absolute top-0 left-0 w-full h-full rounded"
+        ></iframe>
+      </div>
     </div>
+
+    <main
+      class="
+        min-h-full
+        mx-10
+        grid grid-flow-row md:grid-cols-2 sm:grid-cols-1
+        auto-rows-auto
+        gap-10
+      "
+    >
+      <div v-for="p in projects" :key="p.title" class="content w-6/6">
+        <p class="italic my-4">{{ p.tag }}</p>
+
+        <a
+          :href="p.url"
+          target="_blank"
+          rel="noopener"
+          class="my-4 cursor-pointer text-3xl hover:underline font-semibold"
+        >
+          {{ p.title }}
+        </a>
+
+        <div class="content mt-4 w-5/6">
+          <p class="text-lg" v-html="p.description"></p>
+        </div>
+
+        <p class="my-3 underline italic">
+          <a :href="p.url" target="_blank" rel="noopener" class="cursor-pointer">{{ p.cta }}</a>
+        </p>
+      </div>
+    </main>
   </div>
 </template>
 
@@ -11,551 +52,49 @@
 
 export default {
   name: "Work",
+  data() {
+    return {
+      // Paste a Loom embed URL here (e.g. https://www.loom.com/embed/xxxx) to show a walkthrough at the top.
+      loomUrl: "",
+      projects: [
+        {
+          title: "EstateEngine",
+          tag: "Voice AI · Next.js, TypeScript, Supabase, Retell, Anthropic",
+          description:
+            "A voice agent that works the buyer enquiries Dubai real estate agencies never got to, qualifies each against the agency's checklist, and books vetted buyers into agents' calendars. Compliance is enforced in the database, not the prompt, with a per-call audit trail.",
+          url: "https://getestateengine.com",
+          cta: "Visit EstateEngine",
+        },
+        {
+          title: "rag-eval-kit",
+          tag: "Open source · TypeScript",
+          description:
+            "A grounding checker that flags numeric claims no cited source supports, plus an eval harness with pluggable judges and Wilson confidence intervals. Dependency-free core, tested offline.",
+          url: "https://github.com/ajmanisameer/rag-eval-kit",
+          cta: "View on GitHub",
+        },
+        {
+          title: "rag-grounding-mcp",
+          tag: "Open source · MCP server",
+          description:
+            "An MCP server for retrieval with a deterministic grounding gate that refuses to ship a number no source backs. Tools for retrieve, extract-claims and check-grounding over stdio.",
+          url: "https://github.com/ajmanisameer/rag-grounding-mcp",
+          cta: "View on GitHub",
+        },
+        {
+          title: "AI engineering case studies",
+          tag: "Writing · architecture & decisions",
+          description:
+            "Sanitized write-ups of the production systems above: the architecture, the evals, and the decisions behind them, with clients and numbers left out.",
+          url: "https://github.com/ajmanisameer/ai-portfolio",
+          cta: "Read the case studies",
+        },
+      ],
+    };
+  },
   components: {},
 };
 </script>
+
 <style scoped>
-
- h1 {
-	 color: transparent;
-	 text-shadow: 0 0 5px rgba(0,0,0,0.5);
-	 font-family: 'Denk One', sans-serif;
-	 text-transform: uppercase;
-	 letter-spacing: 2px;
-	 font-size: 3em;
-	 text-align: center;
-	 position: absolute;
-	 left: 50%;
-	 top: 35%;
-	 margin-left: -180px;
-	 -webkit-animation: horror-animation 5s infinite;
-	 -moz-animation: horror-animation 5s infinite;
-	 -o-animation: horror-animation 5s infinite;
-	 animation: horror-animation 5s infinite;
-}
- span {
-	 font-size: 0.4em;
-}
- @-webkit-keyframes horror-animation {
-	 0% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.1);
-		 left: 51%;
-		 top: 36%;
-	}
-	 5% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.2);
-		 left: 50%;
-		 top: 35%;
-	}
-	 10% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.3);
-		 left: 49%;
-		 top: 34%;
-	}
-	 15% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.4);
-		 left: 50%;
-		 top: 35%;
-	}
-	 16% {
-		 text-shadow: 0 0 5px ;
-		 left: 50%;
-	}
-	 17% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.4);
-		 left: 50%;
-	}
-	 20% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.5);
-		 left: 49%;
-	}
-	 25% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.6);
-		 left: 49%;
-	}
-	 30% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.7);
-		 left: 50%;
-	}
-	 35% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.8);
-		 left: 50%;
-	}
-	 36% {
-		 text-shadow: 0 0 5px ;
-		 left: 50%;
-	}
-	 37% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.8);
-		 left: 50%;
-	}
-	 40% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.9);
-		 left: 51%;
-	}
-	 45% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.8);
-		 left: 51%;
-	}
-	 50% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.7);
-		 left: 51%;
-	}
-	 55% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.6);
-		 left: 50%;
-	}
-	 56% {
-		 text-shadow: 0 0 5px ;
-		 left: 50%;
-	}
-	 57% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.6);
-		 left: 52%;
-	}
-	 60% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.5);
-		 left: 50%;
-	}
-	 65% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.4);
-		 left: 50%;
-	}
-	 70% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.3);
-		 left: 49%;
-	}
-	 75% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.2);
-		 left: 49%;
-	}
-	 76% {
-		 text-shadow: 0 0 5px ;
-		 left: 50%;
-	}
-	 77% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.2);
-		 left: 49%;
-	}
-	 80% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.1);
-		 left: 49%;
-	}
-	 85% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.2);
-		 left: 51%;
-	}
-	 86% {
-		 text-shadow: 0 0 5px ;
-		 left: 50%;
-	}
-	 87% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.2);
-		 left: 51%;
-	}
-	 90% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.3);
-		 left: 51%;
-	}
-	 95% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.4);
-		 left: 51%;
-	}
-	 100% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.5);
-		 left: 50%;
-	}
-}
- @-moz-keyframes horror-animation {
-	 0% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.1);
-		 left: 51%;
-		 top: 36%;
-	}
-	 5% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.2);
-		 left: 50%;
-		 top: 35%;
-	}
-	 10% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.3);
-		 left: 49%;
-		 top: 34%;
-	}
-	 15% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.4);
-		 left: 50%;
-		 top: 35%;
-	}
-	 16% {
-		 text-shadow: 0 0 5px ;
-		 left: 50%;
-	}
-	 17% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.4);
-		 left: 50%;
-	}
-	 20% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.5);
-		 left: 49%;
-	}
-	 25% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.6);
-		 left: 49%;
-	}
-	 30% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.7);
-		 left: 50%;
-	}
-	 35% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.8);
-		 left: 50%;
-	}
-	 36% {
-		 text-shadow: 0 0 5px ;
-		 left: 50%;
-	}
-	 37% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.8);
-		 left: 50%;
-	}
-	 40% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.9);
-		 left: 51%;
-	}
-	 45% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.8);
-		 left: 51%;
-	}
-	 50% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.7);
-		 left: 51%;
-	}
-	 55% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.6);
-		 left: 50%;
-	}
-	 56% {
-		 text-shadow: 0 0 5px ;
-		 left: 50%;
-	}
-	 57% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.6);
-		 left: 52%;
-	}
-	 60% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.5);
-		 left: 50%;
-	}
-	 65% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.4);
-		 left: 50%;
-	}
-	 70% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.3);
-		 left: 49%;
-	}
-	 75% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.2);
-		 left: 49%;
-	}
-	 76% {
-		 text-shadow: 0 0 5px ;
-		 left: 50%;
-	}
-	 77% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.2);
-		 left: 49%;
-	}
-	 80% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.1);
-		 left: 49%;
-	}
-	 85% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.2);
-		 left: 51%;
-	}
-	 86% {
-		 text-shadow: 0 0 5px ;
-		 left: 50%;
-	}
-	 87% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.2);
-		 left: 51%;
-	}
-	 90% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.3);
-		 left: 51%;
-	}
-	 95% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.4);
-		 left: 51%;
-	}
-	 100% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.5);
-		 left: 50%;
-	}
-}
- @-o-keyframes horror-animation {
-	 0% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.1);
-		 left: 51%;
-		 top: 36%;
-	}
-	 5% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.2);
-		 left: 50%;
-		 top: 35%;
-	}
-	 10% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.3);
-		 left: 49%;
-		 top: 34%;
-	}
-	 15% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.4);
-		 left: 50%;
-		 top: 35%;
-	}
-	 16% {
-		 text-shadow: 0 0 5px ;
-		 left: 50%;
-	}
-	 17% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.4);
-		 left: 50%;
-	}
-	 20% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.5);
-		 left: 49%;
-	}
-	 25% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.6);
-		 left: 49%;
-	}
-	 30% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.7);
-		 left: 50%;
-	}
-	 35% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.8);
-		 left: 50%;
-	}
-	 36% {
-		 text-shadow: 0 0 5px ;
-		 left: 50%;
-	}
-	 37% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.8);
-		 left: 50%;
-	}
-	 40% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.9);
-		 left: 51%;
-	}
-	 45% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.8);
-		 left: 51%;
-	}
-	 50% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.7);
-		 left: 51%;
-	}
-	 55% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.6);
-		 left: 50%;
-	}
-	 56% {
-		 text-shadow: 0 0 5px ;
-		 left: 50%;
-	}
-	 57% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.6);
-		 left: 52%;
-	}
-	 60% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.5);
-		 left: 50%;
-	}
-	 65% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.4);
-		 left: 50%;
-	}
-	 70% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.3);
-		 left: 49%;
-	}
-	 75% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.2);
-		 left: 49%;
-	}
-	 76% {
-		 text-shadow: 0 0 5px ;
-		 left: 50%;
-	}
-	 77% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.2);
-		 left: 49%;
-	}
-	 80% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.1);
-		 left: 49%;
-	}
-	 85% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.2);
-		 left: 51%;
-	}
-	 86% {
-		 text-shadow: 0 0 5px ;
-		 left: 50%;
-	}
-	 87% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.2);
-		 left: 51%;
-	}
-	 90% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.3);
-		 left: 51%;
-	}
-	 95% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.4);
-		 left: 51%;
-	}
-	 100% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.5);
-		 left: 50%;
-	}
-}
- @keyframes horror-animation {
-	 0% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.1);
-		 left: 51%;
-		 top: 36%;
-	}
-	 5% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.2);
-		 left: 50%;
-		 top: 35%;
-	}
-	 10% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.3);
-		 left: 49%;
-		 top: 34%;
-	}
-	 15% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.4);
-		 left: 50%;
-		 top: 35%;
-	}
-	 16% {
-		 text-shadow: 0 0 5px ;
-		 left: 50%;
-	}
-	 17% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.4);
-		 left: 50%;
-	}
-	 20% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.5);
-		 left: 49%;
-	}
-	 25% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.6);
-		 left: 49%;
-	}
-	 30% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.7);
-		 left: 50%;
-	}
-	 35% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.8);
-		 left: 50%;
-	}
-	 36% {
-		 text-shadow: 0 0 5px ;
-		 left: 50%;
-	}
-	 37% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.8);
-		 left: 50%;
-	}
-	 40% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.9);
-		 left: 51%;
-	}
-	 45% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.8);
-		 left: 51%;
-	}
-	 50% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.7);
-		 left: 51%;
-	}
-	 55% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.6);
-		 left: 50%;
-	}
-	 56% {
-		 text-shadow: 0 0 5px ;
-		 left: 50%;
-	}
-	 57% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.6);
-		 left: 52%;
-	}
-	 60% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.5);
-		 left: 50%;
-	}
-	 65% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.4);
-		 left: 50%;
-	}
-	 70% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.3);
-		 left: 49%;
-	}
-	 75% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.2);
-		 left: 49%;
-	}
-	 76% {
-		 text-shadow: 0 0 5px ;
-		 left: 50%;
-	}
-	 77% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.2);
-		 left: 49%;
-	}
-	 80% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.1);
-		 left: 49%;
-	}
-	 85% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.2);
-		 left: 51%;
-	}
-	 86% {
-		 text-shadow: 0 0 5px ;
-		 left: 50%;
-	}
-	 87% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.2);
-		 left: 51%;
-	}
-	 90% {
-		 text-shadow: 0 0 5px rgba(0,0,0,0.3);
-		 left: 51%;
-	}
-	 95% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.4);
-		 left: 51%;
-	}
-	 100% {
-		 text-shadow: 0 0 10px rgba(0,0,0,0.5);
-		 left: 50%;
-	}
-}
- 
 </style>
-
