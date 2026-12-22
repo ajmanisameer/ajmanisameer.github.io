@@ -59,7 +59,7 @@ export default {
       projects: [
         {
           title: "EstateEngine",
-          tag: "Conversational AI · voice + WhatsApp · Next.js, TypeScript, Supabase, Retell, Meta, Anthropic",
+          tag: "Conversational AI · voice, Meta, Anthropic layer",
           description:
             "A voice agent that works the buyer enquiries Dubai real estate agencies never got to, qualifies each against the agency's checklist, and books vetted buyers into agents' calendars. Compliance is enforced in the database, not the prompt, with a per-call audit trail.",
           url: "https://getestateengine.com",
