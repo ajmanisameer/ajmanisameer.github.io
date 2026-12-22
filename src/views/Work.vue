@@ -1,5 +1,5 @@
 <template>
-  <div class="about py-14 mx-10 md:mx-36 lg:mx-80">
+  <div class="py-10">
     <!-- Loom walkthrough slot: paste a Loom embed URL into loomUrl to show it here -->
     <div v-if="loomUrl" class="content leading-8 mx-10 mb-14">
       <div class="relative" style="padding-bottom: 56.25%; height: 0">
