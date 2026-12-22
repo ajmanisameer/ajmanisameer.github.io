@@ -10,7 +10,7 @@
         <router-link to="/about">about</router-link>
       </a>
       <a class="inline-block text-lg px-3">
-        <router-link to="/">blog</router-link>
+        <router-link to="/blog">blog</router-link>
       </a>
       <a class="inline-block text-lg px-3">
         <router-link to="/work">work</router-link>
@@ -35,7 +35,7 @@
           </li>
           <li>
             <a @click="(isActive = !isActive), (isOpen = !isOpen)" class="">
-              <router-link to="/">blog</router-link>
+              <router-link to="/blog">blog</router-link>
             </a>
           </li>
           <li>

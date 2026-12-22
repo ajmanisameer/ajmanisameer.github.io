@@ -1,18 +1,16 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import Home from '../views/Home.vue'
 import Blog from '../views/Blog.vue'
 import Post from '../views/Post.vue'
 import Work from '../views/Work.vue'
 
 
 const routes = [
-  // {
-  //   path: '/',
-  //   name: 'Home',
-  //   component: Home
-  // },
   {
     path: '/',
+    redirect: '/work'
+  },
+  {
+    path: '/blog',
     name: 'Blog',
     component: Blog
   },
